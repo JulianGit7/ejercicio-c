@@ -81,55 +81,53 @@ int main()
     printf("\n");
     
     // 4.1 Indicar si el vector se encuentra en la matriz en el mismo orden por fila
-    int encontrado = 0;
-    int fila_encontrada = -1;// se inicia en un numero no valido para las columnas como empiezan del 0 entonces es -1
-    
-    if (x <= m) {
-        for (i = 0; i < n; i++) {
-            for (j = 0; j <= m - x; j++) {// j<=m-x porq
-                int coinciden = 1;
-                for (int k = 0; k < x; k++) {// se crea k para recorrer el vector,i filas, j columnas, k vector
-                    if (mat[i][j + k] != v[k]) {//esta parte lee desde j=0 hasta <x si no coinciden j aumenta 1 y empieza a recorrer vector de la posicion1 de la matriz
-                        coinciden = 0;// si es 0 entonces no coincidieron y usa el break para terminar el ciclo u volver al for de j++
-                        break;
-                    }
-                }
-                if (coinciden == 1) {//si se encontro coincidencia encontrado vuelve 1 para terminar el ciclo for y salir
-                    encontrado = 1;
-                    fila_encontrada = i + 1;//esta toma el valor de la fila de la matriz donde se encontro el mismo vector
+    int aux;//guarda el valor de i(filas)
+    int encontrado=0;//sirve para romper los ciclos
+    if(x<=m){
+    for(i=0;i<n;i++){
+        for(j=0;j<=m-x;j++){//j <= a m-n debido a que en el otro ciclo las columnas va de j+k
+            int bandera=1;//si el if posterior no se cumple bandera es 0 y vuelve al for i y vuele a 1 para seguir comparando
+            for(int k=0;k<x;k++){//recorre vector
+                if(mat[i][j+k]!=v[k]){//j+k si j es 0 entonces recorre de 0 hasta x si j es 1 recorre de 1 a x si j es 2 recorre de 2 a x
+                    bandera=0;
                     break;
                 }
             }
-            if (encontrado) break;
+            if(bandera==1){//si un vector esta en la matriz bandera es 1 y entra al ciclo
+          aux = i;//guardamos la fila de donde se encontro el vector
+          encontrado = 1;//sirve para cerrar el otro ciclo
+          break;
+        }
+        }
+        
+        if(encontrado==1){
+            break;
+
         }
     }
-    
-    if (encontrado == 1) {
-        printf("\n4.1 El vector se encuentra en la matriz en el mismo orden en la fila %d", fila_encontrada);
-    } else {
-        printf("\n4.1 El vector no se encuentra en la matriz en el mismo orden por fila");
+}else{
+    printf("\nEl tamaño del vector es mayor al de las columnas");
+}
+    if(encontrado==1){
+        printf("\nEl vector es el mismo en la fila: %d",aux);
+    }else{
+        printf("\nEl vector no se encuentra en la matriz");
     }
-    
-    // 4.2 Indicar cual es el elemento del vector que más se repite dentro de la matriz
-    int max_repeticiones = -1;
-    int elemento_mas_repetido = v[0];
-    
-    for (i = 0; i < x; i++) {
-        int contador_actual = 0;//cuenta cuantas veces hay un numero del vector en la matriz, luego de cada i++ vuelve a 0 para contar otro valor del vector en la matriz
-        for (int r = 0; r < n; r++) {//r filas, c columnas
-            for (int c = 0; c < m; c++) {
-                if (mat[r][c] == v[i]) {
-                    contador_actual++;
-                }
-            }
-        }
-        if (contador_actual > max_repeticiones) {
-            max_repeticiones = contador_actual;
-            elemento_mas_repetido = v[i];
+  int max_elementos=-1;
+  int num= v[0];
+  for(int k=0;k<x;k++){
+    int contador=0;
+    for(i=0;i<n;i++){
+        for(j=0;j<m;j++){
+             if(v[k]==mat[i][j]){
+                contador++;
+             }
         }
     }
-    
-    printf("\n4.2 El valor del vector que mas se repite en la matriz es el %d (%d veces)\n", elemento_mas_repetido, max_repeticiones);
-    
-    return 0;
+    if(contador>max_elementos){
+         max_elementos = contador;
+         num = v[k];
+    }
+  }
+  printf("\nEl numero del vector que mas se repite es el %d y se repitio %d veces",num,max_elementos);
 }
