@@ -14,7 +14,7 @@ Importante:
 • Nota mínima de aprobación en postgrado es de 5.0
 • En el curso se puede reprobar por promedio menor a 
 5.0 y por nota en “entrega final informe” menor a 5.0
-Al finalizar el programa debe mostrar en pantalla la información de:
+Al finalizar el programa debe mostrar en pantalla la información de
 Todas las evaluaciones más los promedios de cada estudiante
 Permitir ver el promedio general de una evaluación que indique el usuario (ej: si se ingresa un 1 se 
 muestra el promedio entre todos los “avances informe 1”. Si se ingresa un 6 se puede ver el 
