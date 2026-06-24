@@ -7,7 +7,7 @@ información:
 3. Mostrar la suma de todos los valores de una columna que indique el
 usuario
 4. Ingresar un vector de tamaño X que contenga valores entre 10 y 90 para:
-1. Indicar si el vector se encuentra en la matriz en el mismo orden por fila
+1. Indicar si el vector se encuentra en la matriz en el mismo orden por fila.
 2. Indicar cual es el elemento del vector que más se repite dentro de la matriz*/
 #include <stdio.h>
 #include <stdlib.h>
@@ -36,7 +36,7 @@ int main()
     printf("\n--- Matriz ---\n");
     for (i = 0; i < n; i++) {
         for (j = 0; j < m; j++) {
-            printf("[%2d] ", mat[i][j]);
+            printf("[%d] ", mat[i][j]);
         }
         printf("\n");
     } 
@@ -109,7 +109,7 @@ int main()
     printf("\nEl tamaño del vector es mayor al de las columnas");
 }
     if(encontrado==1){
-        printf("\nEl vector es el mismo en la fila: %d",aux);
+        printf("\nEl vector es el mismo en la fila: %d",aux+1);
     }else{
         printf("\nEl vector no se encuentra en la matriz");
     }
