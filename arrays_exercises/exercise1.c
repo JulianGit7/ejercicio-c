@@ -21,13 +21,14 @@ int main()
     }while(n<1 || m<1);
     float array1[n],array2[m];
     for(i=0;i<n;i++)
-      array1[i] = (100 + rand()%410)/10.0;
+      array1[i] = (100 + rand()%401)/10.0;
     for(i=0;i<m;i++)
-    array2[i] = (100 + rand()%410)/10.0;
+    array2[i] = (100 + rand()%401)/10.0;
     printf("Primer vector\n");
     for(i=0;i<n;i++){
         printf("[%.1f]",array1[i]);
     }
+    printf("\nSegundo vector\n");
     for(i=0;i<m;i++){
         printf("[%.1f]",array2[i]);
     }
@@ -40,7 +41,7 @@ int main()
     if(flag==1){
         printf("\nEl vector 1 es palindromo");
     }else{
-        printf("\nNo es palindromo");
+        printf("\nNo es palindromo\n");
     }
     if(n!=m){
         flag2=0;
