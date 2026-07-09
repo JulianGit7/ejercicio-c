@@ -9,12 +9,16 @@ int main()
     do{
         printf("Ingrese el valor de x (Mayor a 0): ");
         scanf("%d",&x);
+        if(x<1){
         printf("\nERROR: Ingrese un valor de x mayor a 0");
-    }while(n<1);
+        }
+    }while(x<1);
     do{
         printf("\nIngrese el intervalo mayor (Mayor a 0): ");
         scanf("%d",&n);
+        if(n<1){
         printf("\nERROR: Ingrese un valor mayor a 0");
+        }
     }while(n<1);
     res = calcular_exponencial(x,n);
     printf("\nEl resultado de la serie de taylor con x = %d es: %.3f",x,res);
